@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title th:text="${isEdit} ? 'Edit Jurusan IPA - Sistem Sekolah' : 'Tambah Jurusan IPA - Sistem Sekolah'"></title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link th:href="@{/css/styles.css}" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <a class="navbar-brand ps-3" th:href="@{/dashboard}">Sistem Sekolah</a>
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+            <div class="input-group">
+                <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." />
+                <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </form>
+        
+        <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" 
+                   data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-user fa-fw"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#!" th:text="${session.admin}"></a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><a class="dropdown-item" th:href="@{/logout}">Logout</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading">Core</div>
+                        <a class="nav-link" th:href="@{/dashboard}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Dashboard
+                        </a>
+                        
+                        <div class="sb-sidenav-menu-heading">Management</div>
+                        <a class="nav-link" th:href="@{/admin}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-user-tie"></i></div>
+                            Admin
+                        </a>
+                        <a class="nav-link" th:href="@{/guru}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                            Guru
+                        </a>
+                        <a class="nav-link" th:href="@{/siswa}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-user-graduate"></i></div>
+                            Siswa
+                        </a>
+                        <a class="nav-link active" th:href="@{/jurusan}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-book"></i></div>
+                            Jurusan
+                        </a>
+                        <a class="nav-link" th:href="@{/kelas}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-school"></i></div>
+                            Kelas
+                        </a>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small">Logged in as:</div>
+                    <span th:text="${session.admin}"></span>
+                </div>
+            </nav>
+        </div>
+
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4" th:text="${isEdit} ? 'Edit Jurusan IPA' : 'Tambah Jurusan IPA'"></h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a th:href="@{/dashboard}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a th:href="@{/jurusan}">Jurusan</a></li>
+                        <li class="breadcrumb-item active" th:text="${isEdit} ? 'Edit IPA' : 'Tambah IPA'"></li>
+                    </ol>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-flask me-1"></i>
+                            <span th:text="${isEdit} ? 'Form Edit Jurusan IPA' : 'Form Tambah Jurusan IPA'"></span>
+                        </div>
+                        <div class="card-body">
+                            <form th:action="${isEdit} ? @{'/jurusan/ipa/update/' + ${ipa.id}} : @{/jurusan/ipa/add}" 
+                                  th:object="${ipa}" method="post">
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="namaJurusan" class="form-label">Nama Jurusan</label>
+                                        <input type="text" class="form-control" id="namaJurusan" th:field="*{namaJurusan}" 
+                                               placeholder="Contoh: IPA 1, IPA 2" required>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="angkatan" class="form-label">Angkatan</label>
+                                        <input type="number" class="form-control" id="angkatan" th:field="*{angkatan}" 
+                                               placeholder="2024" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="kapasitasMaks" class="form-label">Kapasitas Maksimal</label>
+                                        <input type="number" class="form-control" id="kapasitasMaks" th:field="*{kapasitasMaks}" 
+                                               placeholder="40" required>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="jumlahSiswa" class="form-label">Jumlah Siswa</label>
+                                        <input type="number" class="form-control" id="jumlahSiswa" th:field="*{jumlahSiswa}" 
+                                               placeholder="35" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="jumlahGuru" class="form-label">Jumlah Guru</label>
+                                        <input type="number" class="form-control" id="jumlahGuru" th:field="*{jumlahGuru}" 
+                                               placeholder="5" required>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="mapelUtama" class="form-label">Mata Pelajaran Utama</label>
+                                        <input type="text" class="form-control" id="mapelUtama" th:field="*{mapelUtama}" 
+                                               placeholder="Matematika, Fisika, Kimia, Biologi" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="jamMulai" class="form-label">Jam Mulai</label>
+                                        <input type="time" class="form-control" id="jamMulai" th:field="*{jamMulai}" required>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="jamSelesai" class="form-label">Jam Selesai</label>
+                                        <input type="time" class="form-control" id="jamSelesai" th:field="*{jamSelesai}" required>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="jumlahLab" class="form-label">Jumlah Laboratorium</label>
+                                        <input type="number" class="form-control" id="jumlahLab" th:field="*{jumlahLab}" 
+                                               placeholder="2" required>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="peralatanLab" class="form-label">Peralatan Laboratorium</label>
+                                        <input type="text" class="form-control" id="peralatanLab" th:field="*{peralatanLab}" 
+                                               placeholder="Mikroskop, Tabung Reaksi, dll" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="peminatanKimia" class="form-label">Peminatan Kimia</label>
+                                        <input type="text" class="form-control" id="peminatanKimia" th:field="*{peminatanKimia}" 
+                                               placeholder="Kimia Organik, Analitik, dll" required>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <label for="peminatanBiologi" class="form-label">Peminatan Biologi</label>
+                                        <input type="text" class="form-control" id="peminatanBiologi" th:field="*{peminatanBiologi}" 
+                                               placeholder="Biologi Molekuler, Genetika, dll" required>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <label for="peminatanFisika" class="form-label">Peminatan Fisika</label>
+                                        <input type="text" class="form-control" id="peminatanFisika" th:field="*{peminatanFisika}" 
+                                               placeholder="Fisika Modern, Mekanika, dll" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span th:text="${isEdit} ? 'Update Jurusan IPA' : 'Simpan Jurusan IPA'"></span>
+                                    </button>
+                                    <a th:href="@{/jurusan}" class="btn btn-danger">Batal</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; Sistem Sekolah 2024</div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/scripts.js"></script>
+</body>
+</html>

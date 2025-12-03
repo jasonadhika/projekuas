@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Detail Kelas - Sistem Sekolah</title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link th:href="@{/css/styles.css}" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <a class="navbar-brand ps-3" th:href="@{/dashboard}">Sistem Sekolah</a>
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+            <div class="input-group">
+                <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." />
+                <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </form>
+        
+        <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" 
+                   data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-user fa-fw"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#!" th:text="${session.admin}"></a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><a class="dropdown-item" th:href="@{/logout}">Logout</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading">Core</div>
+                        <a class="nav-link" th:href="@{/dashboard}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Dashboard
+                        </a>
+                        
+                        <div class="sb-sidenav-menu-heading">Management</div>
+                        <a class="nav-link" th:href="@{/admin}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-user-tie"></i></div>
+                            Admin
+                        </a>
+                        <a class="nav-link" th:href="@{/guru}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                            Guru
+                        </a>
+                        <a class="nav-link" th:href="@{/siswa}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-user-graduate"></i></div>
+                            Siswa
+                        </a>
+                        <a class="nav-link" th:href="@{/jurusan}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-book"></i></div>
+                            Jurusan
+                        </a>
+                        <a class="nav-link" th:href="@{/kelas}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-school"></i></div>
+                            Kelas
+                        </a>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small">Logged in as:</div>
+                    <span th:text="${session.admin}"></span>
+                </div>
+            </nav>
+        </div>
+
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Detail Kelas: <span class="text-primary" th:text="${kelas.namaKelas}"></span></h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a th:href="@{/dashboard}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a th:href="@{/kelas}">Kelas</a></li>
+                        <li class="breadcrumb-item active">Detail</li>
+                    </ol>
+
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0"><i class="fas fa-info-circle"></i> Informasi Kelas</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <strong class="d-block text-muted">Nama Kelas</strong>
+                                        <span class="h5 text-primary" th:text="${kelas.namaKelas}"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <strong class="d-block text-muted">Wali Kelas</strong>
+                                        <span class="h5 text-success" th:text="${kelas.waliKelas.nama}"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <strong class="d-block text-muted">Jurusan</strong>
+                                        <span class="h5 text-warning" th:text="${kelas.jurusan.namaJurusan}"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <strong class="d-block text-muted">Total Siswa</strong>
+                                        <span class="h5">
+                                            <span class="badge bg-primary fs-4" th:text="${kelas.daftarSiswa.size()}"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-users"></i> Daftar Siswa</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive" th:if="${kelas.daftarSiswa} and ${not kelas.daftarSiswa.empty}">
+                                <table class="table table-bordered">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Nama</th>
+                                            <th>NIS</th>
+                                            <th>Umur</th>
+                                            <th>Alamat</th>
+                                            <th>Nilai</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="siswa : ${kelas.daftarSiswa}">
+                                            <td th:text="${siswa.nama}"></td>
+                                            <td th:text="${siswa.NIS}"></td>
+                                            <td th:text="${siswa.umur}"></td>
+                                            <td th:text="${siswa.alamat}"></td>
+                                            <td>
+                                                <span class="badge" 
+                                                      th:classappend="${siswa.nilai >= 75} ? 'bg-success' : 'bg-warning'"
+                                                      th:text="${siswa.nilai}"></span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div th:if="${kelas.daftarSiswa.empty}" class="alert alert-info text-center">
+                                <i class="fas fa-info-circle"></i> Belum ada siswa di kelas ini.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a th:href="@{/kelas}" class="btn btn-secondary me-2">
+                            <i class="fas fa-arrow-left"></i> Kembali ke Daftar Kelas
+                        </a>
+                        <a th:href="@{'/kelas/' + ${kelas.id} + '/siswa'}" class="btn btn-primary">
+                            <i class="fas fa-users"></i> Kelola Siswa
+                        </a>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; Sistem Sekolah 2024</div>
+                        <div>
+                            <a href="#">Privacy Policy</a> &middot;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/scripts.js"></script>
+</body>
+</html>
